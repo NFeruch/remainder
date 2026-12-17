@@ -2,9 +2,25 @@
 
 **Carry over what matters.**
 
+[![CI](https://github.com/NFeruch/remainder/actions/workflows/ci.yml/badge.svg)](https://github.com/NFeruch/remainder/actions/workflows/ci.yml)
+
 Remainder is a free, open-source Chrome extension that helps you monitor conversation length on ChatGPT and start a fresh chat without losing important context.
 
 It estimates visible conversation text locally, suggests when to start fresh, and can prepare a continuation prompt tailored to your conversation. There is no backend, account, API key, or subscription.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["Current conversation"] --> B["Estimate visible context"]
+    B --> C["Prepare a tailored handoff"]
+    C --> D["Fresh conversation"]
+    D --> E["Review and send"]
+    classDef accent fill:#007BA7,stroke:#007BA7,color:#fff
+    class C,D accent
+```
+
+Start fresh when you choose, with the relevant context already drafted. Your original conversation stays intact.
 
 ## Features
 
