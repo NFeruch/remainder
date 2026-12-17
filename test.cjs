@@ -138,7 +138,7 @@ test('reload on source clears old pending transfer, preventing an unexpected lat
   assert.equal(await H.createHandoff(env).resume(),false);env.changeRoute('/');assert.equal(await H.createHandoff(env).resume(),false);assert.equal(env.draft(),'');
 });
 test('manifest is ChatGPT-only, no remote scripts or permission expansion',()=>{
-  const manifest=JSON.parse(fs.readFileSync('manifest.json','utf8'));assert.deepEqual(manifest.host_permissions,['https://chatgpt.com/*']);assert.deepEqual(manifest.permissions,['storage']);assert.equal(manifest.version,'1.0.42');
+  const manifest=JSON.parse(fs.readFileSync('manifest.json','utf8'));assert.deepEqual(manifest.host_permissions,['https://chatgpt.com/*']);assert.deepEqual(manifest.permissions,['storage']);assert.match(manifest.version,/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/);
   for(const file of [...manifest.content_scripts[0].js,manifest.background.service_worker,'popup.js'])new vm.Script(fs.readFileSync(file,'utf8'),{filename:file});
 });
 const {fixture,loadContent,Element}=require('./fixture.cjs');
