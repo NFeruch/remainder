@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Remainder",
+  "version": "1.0.42",
+  "description": "Local visible-context estimates and safe conversation handoffs.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "core.js",
+        "ledger.js",
+        "dom.js",
+        "tracker.js",
+        "handoff.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
