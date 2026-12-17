@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test and package
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check JavaScript syntax
+        run: |
+          for file in *.js *.cjs; do
+            node --check "$file" || exit 1
+          done
+
+      - name: Run automated tests
+        run: node --test test.cjs
+
+      - name: Package extension
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          version=$(node -p "require('./manifest.json').version")
+          mkdir -p dist
+          zip "dist/remainder-v${version}.zip" manifest.json background.js core.js ledger.js dom.js tracker.js handoff.js content.js popup.html popup.js LICENSE
+          if [ -d icons ]; then
+            zip -r "dist/remainder-v${version}.zip" icons
+          fi
+          unzip -t "dist/remainder-v${version}.zip"
+
+      - name: Upload tested extension package
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: remainder-extension
+          path: dist/*.zip
+          if-no-files-found: error
